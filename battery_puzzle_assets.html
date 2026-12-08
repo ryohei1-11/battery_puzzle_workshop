@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>バッテリー・パズル工房｜アセット＆リファレンス一覧</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .asset-section {
+      background: #fff;
+      border: 1px solid var(--line, #dfe8e6);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow, 0 12px 32px #28463b0c);
+    }
+    .asset-section h2 {
+      margin-top: 0;
+      color: var(--green, #217c68);
+      font-size: 20px;
+      border-bottom: 1px solid var(--line, #dfe8e6);
+      padding-bottom: 10px;
+    }
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .asset-card {
+      border: 1px solid var(--line, #dfe8e6);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fbfdfc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .asset-card img {
+      width: 100%;
+      height: 130px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #eef3f0;
+      padding: 4px;
+    }
+    .asset-card audio {
+      width: 100%;
+      height: 36px;
+    }
+    .asset-card b {
+      font-size: 13px;
+      color: var(--ink, #23333d);
+      word-break: break-all;
+    }
+    .asset-card span {
+      font-size: 12px;
+      color: var(--muted, #697b83);
+      line-height: 1.5;
+    }
+    .code-snippet {
+      background: #f3f7f5;
+      border: 1px solid var(--line, #dfe8e6);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      color: #176451;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#" class="brand">
+      <div class="brand-icon">🔋</div>
+      <div>
+        バッテリー・パズル工房
+        <small>BATTERY PUZZLE WORKSHOP ASSETS</small>
+      </div>
+    </a>
+  </header>
+
+  <main class="screen">
+    <section class="asset-section">
+      <h2>1. スタイルシート（CSS）</h2>
+      <p>以下のCSSファイルが構成されています（<code>style.css</code> と <code>style_2.css</code> は同一内容です）。</p>
+      <ul>
+        <li><strong>style.css</strong>：全体レイアウト、カードUI、シミュレーションダッシュボード、16タイプ診断パネル用スタイル</li>
+        <li><strong>style_2.css</strong>：<code>style.css</code> のバックアップ／同一内容ファイル</li>
+      </ul>
+      <div class="code-snippet">&lt;link rel="stylesheet" href="style.css"&gt;</div>
+    </section>
+
+    <section class="asset-section">
+      <h2>2. 音声アセット一覧（全6ファイル）</h2>
+      <p>GitHub上の同じ階層に配置して <code>&lt;audio&gt;</code> または JavaScript の <code>new Audio()</code> で再生できます。</p>
+      <div class="asset-grid">
+        <div class="asset-card">
+          <b>assemble.mp3</b>
+          <span>カードの合成・工程組み立て時の効果音</span>
+          <audio src="assemble.mp3" controls></audio>
+        </div>
+        <div class="asset-card">
+          <b>complete.mp3</b>
+          <span>全工程完了・クリア時の効果音</span>
+          <audio src="complete.mp3" controls></audio>
+        </div>
+        <div class="asset-card">
+          <b>delete.mp3</b>
+          <span>選択したカードの取り消し・削除音</span>
+          <audio src="delete.mp3" controls></audio>
+        </div>
+        <div class="asset-card">
+          <b>last.mp3</b>
+          <span>最終工程・終盤到達時の効果音</span>
+          <audio src="last.mp3" controls></audio>
+        </div>
+        <div class="asset-card">
+          <b>normal.mp3</b>
+          <span>通常のカード選択・操作音</span>
+          <audio src="normal.mp3" controls></audio>
+        </div>
+        <div class="asset-card">
+          <b>start.mp3</b>
+          <span>ゲーム開始・工程スタート時の効果音</span>
+          <audio src="start.mp3" controls></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="asset-section">
+      <h2>3. 画像アセット一覧（全24ファイル）</h2>
+      <p>リチウムイオン電池の材料・製造工程・検査工程のカード用画像一覧です。</p>
+      <div class="asset-grid">
+        <div class="asset-card">
+          <img src="active_material.jpg" alt="活物質">
+          <b>active_material.jpg</b>
+          <span>活物質（黒い粉末状の電極材料）</span>
+        </div>
+        <div class="asset-card">
+          <img src="add_solvent.jpg" alt="溶媒を加える・混練機">
+          <b>add_solvent.jpg</b>
+          <span>溶媒添加・大型混練ミキサー装置</span>
+        </div>
+        <div class="asset-card">
+          <img src="battery_case.png" alt="電池外装ケース">
+          <b>battery_case.png</b>
+          <span>電池外装ケース（ラミネートフィルム・金属缶）</span>
+        </div>
+        <div class="asset-card">
+          <img src="battery_inspection.jpg" alt="電池検査工程">
+          <b>battery_inspection.jpg</b>
+          <span>電池の品質検査ライン（リーク・外観・内部形状検査）</span>
+        </div>
+        <div class="asset-card">
+          <img src="battery_measurement.jpg" alt="電圧・抵抗測定">
+          <b>battery_measurement.jpg</b>
+          <span>デジタルマルチメーターによる電圧・電気測定</span>
+        </div>
+        <div class="asset-card">
+          <img src="binder.jpg" alt="結着材（バインダー）">
+          <b>binder.jpg</b>
+          <span>結着材（バインダー溶液）</span>
+        </div>
+        <div class="asset-card">
+          <img src="case_insertion.jpg" alt="ケース挿入・組立ライン">
+          <b>case_insertion.jpg</b>
+          <span>電池セルのケース挿入・自動組立ライン</span>
+        </div>
+        <div class="asset-card">
+          <img src="cell_sealing.jpg" alt="セル封口・真空乾燥装置">
+          <b>cell_sealing.jpg</b>
+          <span>セル封口・精密恒温乾燥器</span>
+        </div>
+        <div class="asset-card">
+          <img src="conductive_additive.png" alt="導電助剤">
+          <b>conductive_additive.png</b>
+          <span>導電助剤（カーボンブラック等の黒い微粉末）</span>
+        </div>
+        <div class="asset-card">
+          <img src="copper_foil.jpg" alt="銅箔（負極集電体）">
+          <b>copper_foil.jpg</b>
+          <span>銅箔ロール（負極用集電体）</span>
+        </div>
+        <div class="asset-card">
+          <img src="current_collector.png" alt="集電体と電極構造">
+          <b>current_collector.png</b>
+          <span>集電体と正極・セパレータ・負極の積層構造図</span>
+        </div>
+        <div class="asset-card">
+          <img src="electrode_assembly.png" alt="電極積層・巻回構造">
+          <b>electrode_assembly.png</b>
+          <span>正極・セパレータ・負極の電極構造イメージ</span>
+        </div>
+        <div class="asset-card">
+          <img src="electrode_coating.jpg" alt="電極塗工装置">
+          <b>electrode_coating.jpg</b>
+          <span>電極スラリーの塗工（コーティング）装置</span>
+        </div>
+        <div class="asset-card">
+          <img src="electrode_cutting.jpg" alt="電極切断（スリッティング）装置">
+          <b>electrode_cutting.jpg</b>
+          <span>電極シートの切断・スリット加工装置</span>
+        </div>
+        <div class="asset-card">
+          <img src="electrode_drying.jpg" alt="電極乾燥装置">
+          <b>electrode_drying.jpg</b>
+          <span>電極シートの乾燥炉・恒温槽</span>
+        </div>
+        <div class="asset-card">
+          <img src="electrode_rolling.jpg" alt="電極プレス（ロールプレス）装置">
+          <b>electrode_rolling.jpg</b>
+          <span>電極シートのロールプレス（圧延）装置</span>
+        </div>
+        <div class="asset-card">
+          <img src="electrolyte_filling.jpg" alt="電解液注液ブース">
+          <b>electrolyte_filling.jpg</b>
+          <span>ドラフトチャンバー・電解液注液作業ブース</span>
+        </div>
+        <div class="asset-card">
+          <img src="electrolyte.jpeg" alt="電解液">
+          <b>electrolyte.jpeg</b>
+          <span>電解液（有機溶媒にリチウム塩を溶かした透明液体）</span>
+        </div>
+        <div class="asset-card">
+          <img src="formation_testing.jpg" alt="エージング・充放電検査">
+          <b>formation_testing.jpg</b>
+          <span>初期充放電（フォーメーション）・特性試験設備</span>
+        </div>
+        <div class="asset-card">
+          <img src="negative_electrode.jpg" alt="負極シート">
+          <b>negative_electrode.jpg</b>
+          <span>負極活物質を塗工した負極電極ロール</span>
+        </div>
+        <div class="asset-card">
+          <img src="positive_electrode.jpg" alt="正極シート">
+          <b>positive_electrode.jpg</b>
+          <span>正極活物質を塗工した正極電極ロール</span>
+        </div>
+        <div class="asset-card">
+          <img src="separator.jpg" alt="セパレータ">
+          <b>separator.jpg</b>
+          <span>セパレータ（正極と負極を絶縁する微多孔膜ロール）</span>
+        </div>
+        <div class="asset-card">
+          <img src="slurry_mixing.jpg" alt="スラリー混練">
+          <b>slurry_mixing.jpg</b>
+          <span>活物質・導電助剤・結着材・溶媒を混ぜたスラリー</span>
+        </div>
+        <div class="asset-card">
+          <img src="tab_welding.jpg" alt="タブ溶接装置">
+          <b>tab_welding.jpg</b>
+          <span>電極タブの超音波・レーザー溶接装置</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
