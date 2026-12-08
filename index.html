@@ -3,259 +3,854 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>バッテリー・パズル工房｜アセット＆リファレンス一覧</title>
+  <title>バッテリー・パズル工房｜未来のエネルギー人材診断＆製造シミュレーション</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-    .asset-section {
-      background: #fff;
-      border: 1px solid var(--line, #dfe8e6);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow, 0 12px 32px #28463b0c);
-    }
-    .asset-section h2 {
-      margin-top: 0;
-      color: var(--green, #217c68);
-      font-size: 20px;
-      border-bottom: 1px solid var(--line, #dfe8e6);
-      padding-bottom: 10px;
-    }
-    .asset-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 16px;
-    }
-    .asset-card {
-      border: 1px solid var(--line, #dfe8e6);
-      border-radius: 12px;
-      padding: 12px;
-      background: #fbfdfc;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .asset-card img {
-      width: 100%;
-      height: 130px;
-      object-fit: contain;
-      background: #fff;
-      border-radius: 8px;
-      border: 1px solid #eef3f0;
-      padding: 4px;
-    }
-    .asset-card audio {
-      width: 100%;
-      height: 36px;
-    }
-    .asset-card b {
-      font-size: 13px;
-      color: var(--ink, #23333d);
-      word-break: break-all;
-    }
-    .asset-card span {
-      font-size: 12px;
-      color: var(--muted, #697b83);
-      line-height: 1.5;
-    }
-    .code-snippet {
-      background: #f3f7f5;
-      border: 1px solid var(--line, #dfe8e6);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-family: monospace;
-      font-size: 12px;
-      overflow-x: auto;
-      color: #176451;
-    }
-  </style>
 </head>
 <body>
   <header class="topbar">
-    <a href="#" class="brand">
+    <a href="#" class="brand" id="brandHome">
       <div class="brand-icon">🔋</div>
       <div>
         バッテリー・パズル工房
-        <small>BATTERY PUZZLE WORKSHOP ASSETS</small>
+        <small>BATTERY PUZZLE WORKSHOP</small>
       </div>
     </a>
+    <button type="button" class="help-button" id="openHelpBtn">？ 遊び方</button>
   </header>
 
-  <main class="screen">
-    <section class="asset-section">
-      <h2>1. スタイルシート（CSS）</h2>
-      <p>以下のCSSファイルが構成されています（<code>style.css</code> と <code>style_2.css</code> は同一内容です）。</p>
-      <ul>
-        <li><strong>style.css</strong>：全体レイアウト、カードUI、シミュレーションダッシュボード、16タイプ診断パネル用スタイル</li>
-        <li><strong>style_2.css</strong>：<code>style.css</code> のバックアップ／同一内容ファイル</li>
-      </ul>
-      <div class="code-snippet">&lt;link rel="stylesheet" href="style.css"&gt;</div>
-    </section>
-
-    <section class="asset-section">
-      <h2>2. 音声アセット一覧（全6ファイル）</h2>
-      <p>GitHub上の同じ階層に配置して <code>&lt;audio&gt;</code> または JavaScript の <code>new Audio()</code> で再生できます。</p>
-      <div class="asset-grid">
-        <div class="asset-card">
-          <b>assemble.mp3</b>
-          <span>カードの合成・工程組み立て時の効果音</span>
-          <audio src="assemble.mp3" controls></audio>
+  <!-- ホーム画面 -->
+  <main class="screen" id="homeScreen">
+    <section class="home-screen">
+      <div class="hero-copy">
+        <span class="eyebrow">ENERGY &amp; SDGs SIMULATION GAME</span>
+        <h1>電池づくりから探す<br><em>未来のエネルギー</em>の役割</h1>
+        <p>
+          リチウムイオン電池の製造工程をパズルと経営シミュレーションで体験！
+          予算・時間・品質・安全性のバランスを考えながら電池を完成させ、
+          あなたの思考スタイルに合った「未来のエネルギー人材タイプ（全16種）」を診断します。
+        </p>
+        <div class="home-facts">
+          <div><b>4工程</b><span>電極〜検査まで</span></div>
+          <div><b>4指標</b><span>予算・時間・品質・安全</span></div>
+          <div><b>16タイプ</b><span>エネルギー人材診断</span></div>
         </div>
-        <div class="asset-card">
-          <b>complete.mp3</b>
-          <span>全工程完了・クリア時の効果音</span>
-          <audio src="complete.mp3" controls></audio>
-        </div>
-        <div class="asset-card">
-          <b>delete.mp3</b>
-          <span>選択したカードの取り消し・削除音</span>
-          <audio src="delete.mp3" controls></audio>
-        </div>
-        <div class="asset-card">
-          <b>last.mp3</b>
-          <span>最終工程・終盤到達時の効果音</span>
-          <audio src="last.mp3" controls></audio>
-        </div>
-        <div class="asset-card">
-          <b>normal.mp3</b>
-          <span>通常のカード選択・操作音</span>
-          <audio src="normal.mp3" controls></audio>
-        </div>
-        <div class="asset-card">
-          <b>start.mp3</b>
-          <span>ゲーム開始・工程スタート時の効果音</span>
-          <audio src="start.mp3" controls></audio>
-        </div>
+        <button type="button" class="primary large" id="startGameBtn">
+          製造シミュレーションを始める <span>→</span>
+        </button>
+        <p class="small-note">
+          ※ SDGs目標4「質の高い教育」・目標7「クリーンエネルギー」・目標9「産業と技術革新」の学習教材プロジェクト
+        </p>
       </div>
-    </section>
-
-    <section class="asset-section">
-      <h2>3. 画像アセット一覧（全24ファイル）</h2>
-      <p>リチウムイオン電池の材料・製造工程・検査工程のカード用画像一覧です。</p>
-      <div class="asset-grid">
-        <div class="asset-card">
-          <img src="active_material.jpg" alt="活物質">
-          <b>active_material.jpg</b>
-          <span>活物質（黒い粉末状の電極材料）</span>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="battery-illustration">
+          <div class="battery-cap"></div>
+          <div class="battery-body">
+            <span>Li-ion CELL</span>
+            <b>100%</b>
+            <i></i>
+            <i></i>
+            <i></i>
+            <strong>CLEAN ENERGY</strong>
+          </div>
         </div>
-        <div class="asset-card">
-          <img src="add_solvent.jpg" alt="溶媒を加える・混練機">
-          <b>add_solvent.jpg</b>
-          <span>溶媒添加・大型混練ミキサー装置</span>
-        </div>
-        <div class="asset-card">
-          <img src="battery_case.png" alt="電池外装ケース">
-          <b>battery_case.png</b>
-          <span>電池外装ケース（ラミネートフィルム・金属缶）</span>
-        </div>
-        <div class="asset-card">
-          <img src="battery_inspection.jpg" alt="電池検査工程">
-          <b>battery_inspection.jpg</b>
-          <span>電池の品質検査ライン（リーク・外観・内部形状検査）</span>
-        </div>
-        <div class="asset-card">
-          <img src="battery_measurement.jpg" alt="電圧・抵抗測定">
-          <b>battery_measurement.jpg</b>
-          <span>デジタルマルチメーターによる電圧・電気測定</span>
-        </div>
-        <div class="asset-card">
-          <img src="binder.jpg" alt="結着材（バインダー）">
-          <b>binder.jpg</b>
-          <span>結着材（バインダー溶液）</span>
-        </div>
-        <div class="asset-card">
-          <img src="case_insertion.jpg" alt="ケース挿入・組立ライン">
-          <b>case_insertion.jpg</b>
-          <span>電池セルのケース挿入・自動組立ライン</span>
-        </div>
-        <div class="asset-card">
-          <img src="cell_sealing.jpg" alt="セル封口・真空乾燥装置">
-          <b>cell_sealing.jpg</b>
-          <span>セル封口・精密恒温乾燥器</span>
-        </div>
-        <div class="asset-card">
-          <img src="conductive_additive.png" alt="導電助剤">
-          <b>conductive_additive.png</b>
-          <span>導電助剤（カーボンブラック等の黒い微粉末）</span>
-        </div>
-        <div class="asset-card">
-          <img src="copper_foil.jpg" alt="銅箔（負極集電体）">
-          <b>copper_foil.jpg</b>
-          <span>銅箔ロール（負極用集電体）</span>
-        </div>
-        <div class="asset-card">
-          <img src="current_collector.png" alt="集電体と電極構造">
-          <b>current_collector.png</b>
-          <span>集電体と正極・セパレータ・負極の積層構造図</span>
-        </div>
-        <div class="asset-card">
-          <img src="electrode_assembly.png" alt="電極積層・巻回構造">
-          <b>electrode_assembly.png</b>
-          <span>正極・セパレータ・負極の電極構造イメージ</span>
-        </div>
-        <div class="asset-card">
-          <img src="electrode_coating.jpg" alt="電極塗工装置">
-          <b>electrode_coating.jpg</b>
-          <span>電極スラリーの塗工（コーティング）装置</span>
-        </div>
-        <div class="asset-card">
-          <img src="electrode_cutting.jpg" alt="電極切断（スリッティング）装置">
-          <b>electrode_cutting.jpg</b>
-          <span>電極シートの切断・スリット加工装置</span>
-        </div>
-        <div class="asset-card">
-          <img src="electrode_drying.jpg" alt="電極乾燥装置">
-          <b>electrode_drying.jpg</b>
-          <span>電極シートの乾燥炉・恒温槽</span>
-        </div>
-        <div class="asset-card">
-          <img src="electrode_rolling.jpg" alt="電極プレス（ロールプレス）装置">
-          <b>electrode_rolling.jpg</b>
-          <span>電極シートのロールプレス（圧延）装置</span>
-        </div>
-        <div class="asset-card">
-          <img src="electrolyte_filling.jpg" alt="電解液注液ブース">
-          <b>electrolyte_filling.jpg</b>
-          <span>ドラフトチャンバー・電解液注液作業ブース</span>
-        </div>
-        <div class="asset-card">
-          <img src="electrolyte.jpeg" alt="電解液">
-          <b>electrolyte.jpeg</b>
-          <span>電解液（有機溶媒にリチウム塩を溶かした透明液体）</span>
-        </div>
-        <div class="asset-card">
-          <img src="formation_testing.jpg" alt="エージング・充放電検査">
-          <b>formation_testing.jpg</b>
-          <span>初期充放電（フォーメーション）・特性試験設備</span>
-        </div>
-        <div class="asset-card">
-          <img src="negative_electrode.jpg" alt="負極シート">
-          <b>negative_electrode.jpg</b>
-          <span>負極活物質を塗工した負極電極ロール</span>
-        </div>
-        <div class="asset-card">
-          <img src="positive_electrode.jpg" alt="正極シート">
-          <b>positive_electrode.jpg</b>
-          <span>正極活物質を塗工した正極電極ロール</span>
-        </div>
-        <div class="asset-card">
-          <img src="separator.jpg" alt="セパレータ">
-          <b>separator.jpg</b>
-          <span>セパレータ（正極と負極を絶縁する微多孔膜ロール）</span>
-        </div>
-        <div class="asset-card">
-          <img src="slurry_mixing.jpg" alt="スラリー混練">
-          <b>slurry_mixing.jpg</b>
-          <span>活物質・導電助剤・結着材・溶媒を混ぜたスラリー</span>
-        </div>
-        <div class="asset-card">
-          <img src="tab_welding.jpg" alt="タブ溶接装置">
-          <b>tab_welding.jpg</b>
-          <span>電極タブの超音波・レーザー溶接装置</span>
-        </div>
+        <div class="float-card fc1">コスト管理<b>予算 ¥1,000</b></div>
+        <div class="float-card fc2">製造品質<b>100 / 100</b></div>
+        <div class="float-card fc3">安全設計<b>99 / 100</b></div>
       </div>
     </section>
   </main>
+
+  <!-- ゲーム画面 -->
+  <main class="screen hidden" id="gameScreen">
+    <div class="game-heading">
+      <button type="button" class="back-button" id="backHomeBtn">← ホーム</button>
+      <div class="heading-title">
+        <span class="eyebrow">MANUFACTURING CHALLENGE</span>
+        <h1>リチウムイオン電池 製造ライン</h1>
+      </div>
+      <div class="score-box">
+        <span>スコア</span>
+        <b id="scoreVal">0</b>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progressText">工程 1 / 4</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar"><span id="progressFill"></span></div>
+    </div>
+
+    <div class="sim-dashboard">
+      <div>
+        <span>残り予算</span>
+        <b id="budgetVal">¥1,000</b>
+        <small>初期予算 ¥1,000</small>
+      </div>
+      <div>
+        <span>残り時間</span>
+        <b id="timeVal">60分</b>
+        <small>制限時間 60分</small>
+      </div>
+      <div>
+        <span>品質</span>
+        <b id="qualityVal">50/100</b>
+        <small>高いほど高性能</small>
+      </div>
+      <div>
+        <span>安全</span>
+        <b id="safetyVal">50/100</b>
+        <small>高いほど低リスク</small>
+      </div>
+    </div>
+
+    <div class="game-grid">
+      <aside class="stage-panel">
+        <h2>製造工程一覧</h2>
+        <div id="stageList"></div>
+        <div class="score-tip">
+          <b>💡 高評価のコツ</b>
+          <p>製造方針の選択と正しい手順のカード合成で、予算と時間を残しつつ品質・安全を高めよう！</p>
+        </div>
+      </aside>
+
+      <div>
+        <section class="puzzle-panel">
+          <div class="stage-kicker" id="stageKicker">STAGE 01</div>
+          <div class="puzzle-title-row">
+            <div>
+              <h2 id="stageTitle">工程タイトル</h2>
+              <p id="stageDesc">工程の説明</p>
+            </div>
+            <div class="stage-emoji" id="stageEmoji">⚗️</div>
+          </div>
+
+          <div class="mission">
+            <span>MISSION</span>
+            <b id="stageMission">正しい順番でカードを選んで合成しよう</b>
+          </div>
+
+          <!-- 製造方針の選択 -->
+          <div class="strategy-box">
+            <div class="strategy-heading">
+              <div>
+                <span class="eyebrow">STEP 1：製造方針の選択</span>
+                <h3>この工程の進め方を決める</h3>
+              </div>
+              <span class="strategy-badge" id="strategyBadge">未選択</span>
+            </div>
+            <p class="strategy-intro">選んだ方針によって「予算・時間・品質・安全」が変化します。</p>
+            <div class="strategy-choices" id="strategyChoices"></div>
+            <div class="strategy-feedback" id="strategyFeedback">上の方針から1つ選択してください。</div>
+          </div>
+
+          <!-- パズル領域 -->
+          <div class="puzzle-area">
+            <div class="area-heading">
+              <div>
+                <b>STEP 2：材料・工程カードの並び替え</b>
+                <span>下のカードをクリックして正しい製造順に並べてください</span>
+              </div>
+              <button type="button" class="text-button" id="clearSlotsBtn">やり直す</button>
+            </div>
+            <div class="answer-slots" id="answerSlots"></div>
+            <div class="puzzle-actions">
+              <button type="button" class="secondary" id="hintBtn">ヒントを見る (-10分)</button>
+              <button type="button" class="primary" id="checkAnswerBtn">合成して判定する</button>
+            </div>
+            <div class="feedback" id="puzzleFeedback">方針を選び、カードを正しい順番にセットしてください。</div>
+          </div>
+
+          <div class="lesson hidden" id="lessonBox">
+            <span>✓</span>
+            <div>
+              <b>工程のポイント解説</b>
+              <p id="lessonText"></p>
+            </div>
+          </div>
+
+          <div class="footer-actions">
+            <span id="stageStatusHint">この工程をクリアすると次へ進めます</span>
+            <button type="button" class="primary hidden" id="nextStageBtn">次の工程へ進む <span>→</span></button>
+          </div>
+        </section>
+
+        <!-- 手札カード一覧 -->
+        <section class="hand-panel">
+          <div class="hand-title">
+            <div>
+              <span class="eyebrow">AVAILABLE CARDS</span>
+              <h2>選べる材料・工程カード</h2>
+            </div>
+            <span class="card-count" id="cardCount">6枚</span>
+          </div>
+          <p class="hand-subtitle">カードを押すと上のボードに追加されます。「材料・用語を見る」で詳しい解説も確認できます。</p>
+          <div class="card-pool" id="cardPool"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- リザルト＆16タイプ診断画面 -->
+  <main class="screen complete-screen hidden" id="resultScreen">
+    <div class="result-badge">🏆</div>
+    <span class="eyebrow">SIMULATION COMPLETE</span>
+    <h1>リチウムイオン電池 完成！</h1>
+    <p class="result-lead">お疲れさまでした！あなたの製造シミュレーション結果と、思考スタイルから導き出した「未来のエネルギー人材タイプ」です。</p>
+
+    <div class="result-stats">
+      <div><span>最終スコア</span><b id="resScore">0</b></div>
+      <div><span>ミスの回数</span><b id="resMiss">0</b></div>
+      <div><span>ヒント使用</span><b id="resHint">0</b></div>
+    </div>
+
+    <div class="rank-text" id="resRank">★ 製造エキスパート！</div>
+
+    <section class="simulation-result">
+      <h2>製造シミュレーション結果</h2>
+      <p>選んだ製造方針による最終状態です。</p>
+      <div class="simulation-result-grid">
+        <div><span>残った予算</span><b id="resBudget">¥0</b></div>
+        <div><span>残り時間</span><b id="resTime">0分</b></div>
+        <div><span>品質</span><b id="resQuality">0/100</b></div>
+        <div><span>安全</span><b id="resSafety">0/100</b></div>
+      </div>
+      <p class="simulation-summary" id="resSummary">バランスの取れた電池製造ができました！</p>
+    </section>
+
+    <section class="diagnosis-panel">
+      <span class="eyebrow">FUTURE ENERGY TALENT DIAGNOSIS（全16タイプ）</span>
+      <h2 id="diagTypeTitle">ムダなくやりきる万能エース</h2>
+      <p id="diagTypeDesc">コストも時間もムダにせず、品質も安全もしっかり守る頼れるオールラウンダー。</p>
+
+      <div class="diagnosis-criteria" id="diagCriteria"></div>
+
+      <a class="google-search-link" id="googleSearchLink" href="https://www.google.com/search?q=リチウムイオン電池+製造工程" target="_blank" rel="noopener noreferrer">
+        🔍 このタイプに関連するエネルギー技術をGoogleで調べる
+      </a>
+    </section>
+
+    <div class="result-actions">
+      <button type="button" class="secondary" id="retryBtn">もう一度挑戦する</button>
+      <button type="button" class="primary" id="resultHomeBtn">ホームへ戻る</button>
+    </div>
+  </main>
+
+  <!-- 遊び方モーダル -->
+  <div class="modal-backdrop hidden" id="helpModal">
+    <div class="help-modal">
+      <button type="button" class="modal-close" id="closeHelpBtn" aria-label="閉じる">×</button>
+      <span class="eyebrow">HOW TO PLAY</span>
+      <h2>遊び方と診断ルール</h2>
+      <ol>
+        <li><b>製造方針を選ぶ：</b>各工程で「コスト重視」「バランス」「品質・安全重視」から方針を選びます。</li>
+        <li><b>カードを正しい順に並べる：</b>電池製造の正しい工程順になるようにカードを選択します。</li>
+        <li><b>16タイプ診断：</b>最終的な「残った予算・残り時間・品質・安全」の4指標から、全16種類の未来のエネルギー人材タイプを診断します。</li>
+      </ol>
+      <div class="safety-note">
+        実際の電池工場では、微量の水分混入や金属異物による発火を防ぐため、厳格な乾燥工程と検査が行われています。
+      </div>
+      <button type="button" class="primary" id="helpOkBtn">わかった！</button>
+    </div>
+  </div>
+
+  <!-- 材料・用語解説モーダル -->
+  <div class="modal-backdrop hidden" id="materialModal">
+    <div class="help-modal material-modal">
+      <button type="button" class="modal-close" id="closeMatBtn" aria-label="閉じる">×</button>
+      <span class="eyebrow">MATERIAL &amp; PROCESS GUIDE</span>
+      <h2 id="matTitle">材料名</h2>
+      <p id="matDesc">説明文</p>
+      <div class="material-role">
+        <b>電池づくりでの役割</b>
+        <p id="matRole">役割の説明</p>
+      </div>
+      <button type="button" class="primary" id="matOkBtn">閉じる</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 効果音定義（アップロード済みの6つの音声ファイルを使用）
+    const sounds = {
+      start: new Audio('start.mp3'),
+      normal: new Audio('normal.mp3'),
+      delete: new Audio('delete.mp3'),
+      assemble: new Audio('assemble.mp3'),
+      last: new Audio('last.mp3'),
+      complete: new Audio('complete.mp3')
+    };
+
+    function playSound(name) {
+      const s = sounds[name];
+      if (!s) return;
+      try {
+        s.currentTime = 0;
+        s.play().catch(() => {});
+      } catch (e) {}
+    }
+
+    // 4工程ステージ定義（アップロード済みの24枚の画像ファイルをすべて活用）
+    const STAGES = [
+      {
+        id: 1,
+        kicker: 'STAGE 01 / 04',
+        title: 'スラリー作製工程（材料の調合と混練）',
+        emoji: '🧪',
+        desc: '活物質・導電助剤・結着材に溶媒を加えて混ぜ、均一なペースト（スラリー）を作ります。',
+        mission: '材料を準備してスラリーを混練する正しい手順（4枚）を並べよう！',
+        hint: 'まず粉末材料（活物質・導電助剤）と結着材を用意し、最後に溶媒を加えてミキサーで混練します。',
+        lesson: '活物質（電気を蓄える主役）、導電助剤（電気の通り道）、結着材（材料をくっつける糊）を溶媒で均一に混ぜることで高性能な電極の基礎ができます。',
+        strategies: [
+          { id: 'eco', name: '時短・低コスト攪拌', desc: '標準的な攪拌時間でコストを抑える', effect: '予算 -¥120 / 時間 -8分 / 品質 +8 / 安全 +7', budget: -120, time: -8, quality: 8, safety: 7, warn: false },
+          { id: 'bal', name: '標準精密混練', desc: '粘度を確認しながらバランスよく混練', effect: '予算 -¥180 / 時間 -11分 / 品質 +13 / 安全 +12', budget: -180, time: -11, quality: 13, safety: 12, warn: false },
+          { id: 'pro', name: '真空脱泡・高分散混練', desc: '気泡を完全に抜いて均一性を極限まで高める', effect: '予算 -¥250 / 時間 -15分 / 品質 +18 / 安全 +16', budget: -250, time: -15, quality: 18, safety: 16, warn: false }
+        ],
+        answer: ['active_material', 'conductive_additive', 'binder', 'slurry_mixing'],
+        cards: [
+          { id: 'active_material', name: '活物質の計量', img: 'active_material.jpg', desc: 'リチウムイオンを出し入れする電池の主役となる黒い粉末材料です。', role: '電池の容量や電圧を決める最も重要な材料です。' },
+          { id: 'conductive_additive', name: '導電助剤の配合', img: 'conductive_additive.png', desc: 'カーボンブラックなどの電気を通しやすい微粉末です。', role: '活物質同士の電気の流れをスムーズにし、出力を高めます。' },
+          { id: 'binder', name: '結着材の準備', img: 'binder.jpg', desc: '粉末同士や金属箔を強力に接着するバインダー溶液です。', role: '充放電を繰り返しても電極が剥がれないように固定します。' },
+          { id: 'slurry_mixing', name: '溶媒添加・スラリー混練', img: 'slurry_mixing.jpg', desc: '溶媒を加えてダマがなくなるまでペースト状に練り上げます。', role: '均一なスラリーにすることで、ムラのない高品質な電極が塗れます。' },
+          { id: 'add_solvent', name: '大型ミキサー点検', img: 'add_solvent.jpg', desc: 'プラネタリーミキサーの攪拌羽根を確認する補助カードです。', role: 'ダミーカード：混練工程では材料投入からスラリー化までの流れを優先します。' },
+          { id: 'electrolyte', name: '電解液の準備', img: 'electrolyte.jpeg', desc: 'リチウムイオンを移動させる有機溶媒の液体です。', role: 'ダミーカード：電解液は電極とケースを組み立てた後の注液工程で使います。' }
+        ]
+      },
+      {
+        id: 2,
+        kicker: 'STAGE 02 / 04',
+        title: '電極シート製造工程（塗工・乾燥・圧延・切断）',
+        emoji: '🎞️',
+        desc: '集電体（アルミ箔・銅箔）にスラリーを塗り、乾燥・プレス・切断して正極と負極を作ります。',
+        mission: '集電体に塗工してから電極シートを仕上げる順番（4枚）を並べよう！',
+        hint: '集電体（銅箔など）を用意し、「塗工 → 乾燥 → ロールプレス（圧延）→ 切断」の順に進めます。',
+        lesson: '塗工したままでは隙間が多いため、乾燥後にロールプレスで高密度に圧縮し、電池サイズに合わせて精密にスリット切断します。',
+        strategies: [
+          { id: 'eco', name: '高速ライン塗工', desc: 'ライン速度を上げて時間と電力を節約', effect: '予算 -¥120 / 時間 -8分 / 品質 +8 / 安全 +7', budget: -120, time: -8, quality: 8, safety: 7, warn: false },
+          { id: 'bal', name: '温度管理・標準プレス', desc: '乾燥温度とプレス圧を標準値で安定管理', effect: '予算 -¥180 / 時間 -11分 / 品質 +13 / 安全 +12', budget: -180, time: -11, quality: 13, safety: 12, warn: false },
+          { id: 'pro', name: '高精度厚み制御＆徹底乾燥', desc: '水分を極限まで飛ばし均一な厚みで圧延', effect: '予算 -¥250 / 時間 -15分 / 品質 +18 / 安全 +16', budget: -250, time: -15, quality: 18, safety: 16, warn: false }
+        ],
+        answer: ['electrode_coating', 'electrode_drying', 'electrode_rolling', 'electrode_cutting'],
+        cards: [
+          { id: 'electrode_coating', name: '電極塗工（コーティング）', img: 'electrode_coating.jpg', desc: '集電体の金属箔にスラリーを一定の厚さで均一に塗ります。', role: '塗工厚みの均一さが電池の安全性と容量のバラつき防止に直結します。' },
+          { id: 'electrode_drying', name: '電極乾燥', img: 'electrode_drying.jpg', desc: '乾燥炉でスラリー中の溶媒と水分をしっかり蒸発させます。', role: '水分が残ると電池内部でガス発生や劣化の原因になるため重要です。' },
+          { id: 'electrode_rolling', name: 'ロールプレス（圧延）', img: 'electrode_rolling.jpg', desc: '重い金属ローラーで電極を圧縮し、密度を高めます。', role: '同じ体積により多くのエネルギーを詰め込めるようになります。' },
+          { id: 'electrode_cutting', name: '電極スリット切断', img: 'electrode_cutting.jpg', desc: '幅広の電極シートを電池の規格サイズに切り分けます。', role: '切り口にバリ（金属のささくれ）が出ないよう精密に切断します。' },
+          { id: 'copper_foil', name: '負極用 銅箔ロール', img: 'copper_foil.jpg', desc: '負極の土台となる薄い銅のシートです。', role: 'ダミーカード：塗工前の集電体材料です。' },
+          { id: 'positive_electrode', name: '完成した正極ロール', img: 'positive_electrode.jpg', desc: 'アルミ箔に正極材を塗工・加工したシートです。', role: 'ダミーカード：塗工・切断が完了した後の電極シートです。' }
+        ]
+      },
+      {
+        id: 3,
+        kicker: 'STAGE 03 / 04',
+        title: 'セル組立・注液・封口工程',
+        emoji: '🔋',
+        desc: '正極・セパレータ・負極を重ねてタブを溶接し、外装ケースに入れて電解液を注入・封口します。',
+        mission: '電極の積層からケース封口までの正しい手順（4枚）を並べよう！',
+        hint: '「電極とセパレータの積層 → タブ溶接 → ケース挿入 → 電解液注液・封口」の順で組み立てます。',
+        lesson: '正極と負極が直接触れるとショート（短絡）するため、間に絶縁体のセパレータを挟み、ドライルームで電解液を注入して密閉します。',
+        strategies: [
+          { id: 'eco', name: '簡易ドライ環境組立', desc: '空調コストを抑えてスピーディに組立', effect: '予算 -¥120 / 時間 -8分 / 品質 +7 / 安全 +7', budget: -120, time: -8, quality: 7, safety: 7, warn: false },
+          { id: 'bal', name: '標準ドライルーム組立', desc: '露点管理されたクリーン環境で確実に封口', effect: '予算 -¥180 / 時間 -11分 / 品質 +12 / 安全 +13', budget: -180, time: -11, quality: 12, safety: 13, warn: false },
+          { id: 'pro', name: '超低露点＆精密レーザー封口', desc: '水分ゼロ環境と高強度溶接で安全性を最大化', effect: '予算 -¥250 / 時間 -15分 / 品質 +16 / 安全 +18', budget: -250, time: -15, quality: 16, safety: 18, warn: false }
+        ],
+        answer: ['electrode_assembly', 'tab_welding', 'case_insertion', 'electrolyte_filling'],
+        cards: [
+          { id: 'electrode_assembly', name: '電極・セパレータ積層', img: 'electrode_assembly.png', desc: '正極・セパレータ・負極をズレなく交互に重ねます。', role: 'セパレータが絶縁しつつリチウムイオンだけを通す安全の要です。' },
+          { id: 'tab_welding', name: '電極タブ溶接', img: 'tab_welding.jpg', desc: '電気を外部に取り出すための金属タブを溶接します。', role: '抵抗の少ない確実な溶接で大電流でも発熱を抑えます。' },
+          { id: 'case_insertion', name: '外装ケース挿入', img: 'case_insertion.jpg', desc: '積層した電極体をアルミラミネートや金属ケースに収めます。', role: '外部の衝撃や湿気から電池内部を守る保護構造を作ります。' },
+          { id: 'electrolyte_filling', name: '電解液の注液・封口', img: 'electrolyte_filling.jpg', desc: 'ドライ環境で電解液を染み込ませ、真空で密封します。', role: 'イオンが移動できる環境を整え、液漏れを防ぎます。' },
+          { id: 'separator', name: 'セパレータ原反', img: 'separator.jpg', desc: '微細な穴が空いた絶縁フィルムのロールです。', role: 'ダミーカード：積層工程で使用される部材単体です。' },
+          { id: 'battery_case', name: '外装ケース部材', img: 'battery_case.png', desc: '成形前の外装パッケージ部材です。', role: 'ダミーカード：ケース挿入工程で使われる部材単体です。' }
+        ]
+      },
+      {
+        id: 4,
+        kicker: 'STAGE 04 / 04',
+        title: 'エージング・最終検査工程',
+        emoji: '✅',
+        desc: '完成した電池に初めての充電（フォーメーション）を行い、電圧測定や内部・外観検査で安全性を保証します。',
+        mission: '出荷前の活性化と品質保証の正しい流れ（4枚）を並べよう！',
+        hint: 'まず「初期充放電（エージング）」で電池を安定させ、その後「電圧・抵抗測定 → 精密検査 → 最終封止確認」を行います。',
+        lesson: '出荷前のエージングと全数検査によって、初期不良や微小な内部短絡を確実に防ぎ、安全な電池だけを社会に送り出します。',
+        strategies: [
+          { id: 'eco', name: '抜き取り簡易検査', desc: '検査時間を短縮してコストを最小限に抑える', effect: '予算 -¥100 / 時間 -7分 / 品質 +7 / 安全 +7', budget: -100, time: -7, quality: 7, safety: 7, warn: false },
+          { id: 'bal', name: '全数標準エージング検査', desc: '全セルの電圧・リークを標準基準でチェック', effect: '予算 -¥160 / 時間 -10分 / 品質 +12 / 安全 +13', budget: -160, time: -10, quality: 12, safety: 13, warn: false },
+          { id: 'pro', name: '長時間エージング＆X線全数検査', desc: '内部構造まで徹底検査し最高水準の安全を保証', effect: '予算 -¥230 / 時間 -14分 / 品質 +16 / 安全 +18', budget: -230, time: -14, quality: 16, safety: 18, warn: false }
+        ],
+        answer: ['formation_testing', 'battery_measurement', 'battery_inspection', 'cell_sealing'],
+        cards: [
+          { id: 'formation_testing', name: '初期充放電（エージング）', img: 'formation_testing.jpg', desc: '組み立てた電池に初めて電気を流し、安定した保護被膜を作ります。', role: '電池の寿命と安全性を安定させる重要な活性化プロセスです。' },
+          { id: 'battery_measurement', name: '電圧・内部抵抗測定', img: 'battery_measurement.jpg', desc: 'テスターや測定器で規定の電圧が出ているか測ります。', role: '自己放電や異常な抵抗がないかを数値で判定します。' },
+          { id: 'battery_inspection', name: 'リーク・内部形状検査', img: 'battery_inspection.jpg', desc: '液漏れや内部の電極ズレがないか精密機器で検査します。', role: '目に見えない内部欠陥を検出し、事故を未然に防ぎます。' },
+          { id: 'cell_sealing', name: '最終乾燥・出荷判定', img: 'cell_sealing.jpg', desc: '最終の恒温・品質確認を経て出荷合格とします。', role: 'すべての基準をクリアした安全な電池が完成します。' },
+          { id: 'negative_electrode', name: '負極シートロール', img: 'negative_electrode.jpg', desc: '銅箔に負極活物質を塗工したシートです。', role: 'ダミーカード：工程2で製造済みの材料です。' },
+          { id: 'current_collector', name: '電池内部構造モデル', img: 'current_collector.png', desc: '集電体と活物質層の断面構造図です。', role: 'ダミーカード：設計段階の構造確認用資料です。' }
+        ]
+      }
+    ];
+
+    // 16タイプの未来のエネルギー人材診断データ（身近で分かりやすい表現）
+    // キー: [節約(E)/投資(I)]-[迅速(S)/慎重(C)]-[高品質(Q)/柔軟(F)]-[安全(A)/大胆(B)]
+    const TALENT_TYPES = {
+      'E-S-Q-A': { name: 'ムダなくやりきる万能エース', desc: 'コストも時間もムダにせず、品質も安全もしっかり守る頼れるオールラウンダー。次世代エネルギーの現場を最前線で支える存在です。' },
+      'E-S-Q-B': { name: 'スピード突破の工夫名人', desc: '限られたお金と時間の中で、思い切った工夫をして高い完成度にたどり着くチャレンジャー。新しい技術開発の突破口を開きます。' },
+      'E-S-F-A': { name: '現場を回す段取りマスター', desc: '状況に合わせて素早く判断し、ムダなくスムーズに全体を整える調整役。電力ネットワークの安定運用に欠かせないタイプです。' },
+      'E-S-F-B': { name: '思いつきを形にする行動派', desc: '悩むよりまず試すフットワークの軽さで、少ない予算でも新しい道を開く開拓者。スピーディな実験やプロトタイプ作りが得意です。' },
+      'E-C-Q-A': { name: 'コツコツ極める品質の番人', desc: '時間をかけてしっかり確認し、お金もかけずに高い品質と安全を守り抜く職人タイプ。信頼性の高い電池やインフラを支えます。' },
+      'E-C-Q-B': { name: 'とことん掘り下げる実験好き', desc: 'じっくり腰を据えて原因や仕組みを調べ、珍しい組み合わせにも挑む探求者。新しい電池材料の研究開発に向いています。' },
+      'E-C-F-A': { name: '堅実に守る計画上手', desc: '派手さはないけれど、ムダ遣いや危険を避けながら着実にゴールへ進む堅実派。長く使える持続可能なエネルギー計画が得意です。' },
+      'E-C-F-B': { name: 'かくれた正解を見つける探偵', desc: 'みんなが見落としがちなポイントに気づき、工夫して答えを探し出す分析タイプ。データ分析やトラブル原因の究明で力を発揮します。' },
+      'I-S-Q-A': { name: '本気で勝ちに行く推進リーダー', desc: '必要なところにはしっかりお金をかけ、スピードと安全・品質を両立して前に進める人。大きな開発プロジェクトを牽引します。' },
+      'I-S-Q-B': { name: '未来を切り拓くチャレンジャー', desc: 'まだ誰もやっていないことにも果敢に挑戦し、新しい基準を作っていく先頭走者。革新的な次世代エネルギーを生み出します。' },
+      'I-S-F-A': { name: 'みんなの力をまとめる司令塔', desc: '全体の流れを素早くつかみ、必要な資源をうまく配分してチームを動かすまとめ役。多様な専門家を繋ぐプロジェクトリーダーです。' },
+      'I-S-F-B': { name: '勢いで壁をこわす変革者', desc: '決まったやり方にとらわれず、大胆な一手とスピード感で流れを変える仕掛け人。エネルギー社会のルールや仕組みを新しくします。' },
+      'I-C-Q-A': { name: '絶対に失敗させない安全の要', desc: '時間をかけて徹底的にチェックし、お金をかけてでも「安全と完成度」を死守する信頼の柱。社会インフラの安全設計を担います。' },
+      'I-C-Q-B': { name: '新しい技術をつくる研究者', desc: 'じっくり時間をかけて考え抜き、高い技術と大胆な発想で未来の道具や仕組みを作る人。大学や企業の先端研究にぴったりです。' },
+      'I-C-F-A': { name: 'リスクを見抜く冷静な参謀', desc: '危ないポイントや落とし穴を先回りして見つけ、安全にゴールへ導く慎重な戦略家。災害に強いエネルギーシステムを設計します。' },
+      'I-C-F-B': { name: '自由な発想の未来クリエイター', desc: '常識にとらわれず、いろんな角度から「こんな未来があったらいいな」を描く発想家。新しいエネルギー活用のアイデアを生み出します。' }
+    };
+
+    // ゲーム状態
+    let state = {
+      stageIdx: 0,
+      score: 0,
+      budget: 1000,
+      time: 60,
+      quality: 50,
+      safety: 50,
+      missCount: 0,
+      hintCount: 0,
+      chosenStrategies: [null, null, null, null],
+      slots: [],
+      cleared: [false, false, false, false],
+      hintShown: [false, false, false, false]
+    };
+
+    const $ = id => document.getElementById(id);
+
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function switchScreen(screenId) {
+      ['homeScreen', 'gameScreen', 'resultScreen'].forEach(id => {
+        $(id).classList.toggle('hidden', id !== screenId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetGame() {
+      state = {
+        stageIdx: 0,
+        score: 0,
+        budget: 1000,
+        time: 60,
+        quality: 50,
+        safety: 50,
+        missCount: 0,
+        hintCount: 0,
+        chosenStrategies: [null, null, null, null],
+        slots: [],
+        cleared: [false, false, false, false],
+        hintShown: [false, false, false, false]
+      };
+    }
+
+    function updateDashboard() {
+      $('scoreVal').textContent = state.score;
+      $('budgetVal').textContent = '¥' + Math.max(0, state.budget);
+      $('timeVal').textContent = Math.max(0, state.time) + '分';
+      $('qualityVal').textContent = Math.min(100, state.quality) + '/100';
+      $('safetyVal').textContent = Math.min(100, state.safety) + '/100';
+
+      const clearedCount = state.cleared.filter(Boolean).length;
+      const pct = Math.round((clearedCount / STAGES.length) * 100);
+      $('progressText').textContent = `工程 ${state.stageIdx + 1} / ${STAGES.length}`;
+      $('progressPct').textContent = pct + '%';
+      $('progressFill').style.width = pct + '%';
+    }
+
+    function renderStageNav() {
+      const list = $('stageList');
+      list.innerHTML = '';
+      STAGES.forEach((st, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'stage-nav' + (idx === state.stageIdx ? ' active' : '') + (state.cleared[idx] ? ' cleared' : '');
+        btn.innerHTML = `
+          <span>${state.cleared[idx] ? '✓' : '0' + st.id}</span>
+          <b>${st.title.split('（')[0]}</b>
+          <small>${state.cleared[idx] ? 'クリア済み' : idx === state.stageIdx ? '進行中' : '未完了'}</small>
+        `;
+        btn.onclick = () => {
+          if (idx <= state.cleared.filter(Boolean).length) {
+            state.stageIdx = idx;
+            state.slots = state.cleared[idx] ? [...STAGES[idx].answer] : [];
+            renderStage();
+          } else {
+            showToast('前の工程をクリアすると選択できます');
+          }
+        };
+        list.appendChild(btn);
+      });
+    }
+
+    function renderStage() {
+      const st = STAGES[state.stageIdx];
+      updateDashboard();
+      renderStageNav();
+
+      $('stageKicker').textContent = st.kicker;
+      $('stageTitle').textContent = st.title;
+      $('stageDesc').textContent = st.desc;
+      $('stageEmoji').textContent = st.emoji;
+      $('stageMission').textContent = st.mission;
+
+      // 方針選択肢
+      const chosenId = state.chosenStrategies[state.stageIdx];
+      $('strategyBadge').textContent = chosenId ? '選択済み' : '未選択';
+      const choicesWrap = $('strategyChoices');
+      choicesWrap.innerHTML = '';
+
+      st.strategies.forEach(str => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'strategy-choice' + (chosenId === str.id ? ' chosen' : '');
+        btn.disabled = state.cleared[state.stageIdx];
+        btn.innerHTML = `
+          <b>${str.name}</b>
+          <span>${str.desc}</span>
+          <small>${str.effect}</small>
+        `;
+        btn.onclick = () => selectStrategy(str);
+        choicesWrap.appendChild(btn);
+      });
+
+      const fb = $('strategyFeedback');
+      if (chosenId) {
+        const chosenObj = st.strategies.find(s => s.id === chosenId);
+        fb.textContent = `選択中の方針：「${chosenObj.name}」（${chosenObj.effect}）`;
+        fb.classList.remove('warning');
+      } else {
+        fb.textContent = '上の方針から1つ選択してください。';
+        fb.classList.remove('warning');
+      }
+
+      // スロット描画
+      renderSlots();
+
+      // 手札カード描画
+      renderCardPool();
+
+      // ヒント・解説・次へボタン状態
+      const hintBtn = $('hintBtn');
+      hintBtn.disabled = state.hintShown[state.stageIdx] || state.cleared[state.stageIdx];
+      hintBtn.textContent = state.hintShown[state.stageIdx] ? 'ヒント表示済み' : 'ヒントを見る (-10分)';
+
+      if (state.cleared[state.stageIdx]) {
+        $('puzzleFeedback').className = 'feedback success';
+        $('puzzleFeedback').textContent = '正解です！工程が正しく完了しました。';
+        $('lessonBox').classList.remove('hidden');
+        $('lessonText').textContent = st.lesson;
+        $('nextStageBtn').classList.remove('hidden');
+        $('nextStageBtn').innerHTML = state.stageIdx === STAGES.length - 1
+          ? '最終結果と16タイプ診断を見る <span>→</span>'
+          : '次の工程へ進む <span>→</span>';
+        $('stageStatusHint').textContent = 'クリア済み！次のステップへ進めます';
+      } else {
+        $('puzzleFeedback').className = 'feedback';
+        $('puzzleFeedback').textContent = state.hintShown[state.stageIdx]
+          ? '【ヒント】' + st.hint
+          : '方針を選び、カードを正しい順番にセットしてください。';
+        $('lessonBox').classList.add('hidden');
+        $('nextStageBtn').classList.add('hidden');
+        $('stageStatusHint').textContent = 'この工程をクリアすると次へ進めます';
+      }
+    }
+
+    function selectStrategy(str) {
+      if (state.cleared[state.stageIdx]) return;
+      const prevId = state.chosenStrategies[state.stageIdx];
+      const st = STAGES[state.stageIdx];
+
+      // 以前選んでいた方針があれば数値を戻す
+      if (prevId) {
+        const prev = st.strategies.find(s => s.id === prevId);
+        state.budget -= prev.budget;
+        state.time -= prev.time;
+        state.quality -= prev.quality;
+        state.safety -= prev.safety;
+      }
+
+      state.chosenStrategies[state.stageIdx] = str.id;
+      state.budget += str.budget;
+      state.time += str.time;
+      state.quality += str.quality;
+      state.safety += str.safety;
+
+      playSound('normal');
+      renderStage();
+    }
+
+    function renderSlots() {
+      const st = STAGES[state.stageIdx];
+      const slotsWrap = $('answerSlots');
+      slotsWrap.innerHTML = '';
+
+      for (let i = 0; i < st.answer.length; i++) {
+        const cardId = state.slots[i];
+        const cardObj = st.cards.find(c => c.id === cardId);
+        const slot = document.createElement('div');
+        slot.className = 'answer-slot' + (cardObj ? ' filled' : '');
+
+        if (cardObj) {
+          slot.innerHTML = `
+            <span class="slot-number">${i + 1}</span>
+            <b>${cardObj.name}</b>
+            ${state.cleared[state.stageIdx] ? '' : `<button type="button" aria-label="外す">×</button>`}
+          `;
+          if (!state.cleared[state.stageIdx]) {
+            slot.querySelector('button').onclick = () => {
+              state.slots.splice(i, 1);
+              playSound('delete');
+              renderSlots();
+              renderCardPool();
+            };
+          }
+        } else {
+          slot.innerHTML = `
+            <span class="slot-number">${i + 1}</span>
+            <span class="slot-placeholder">手順 ${i + 1} のカードを選択</span>
+          `;
+        }
+        slotsWrap.appendChild(slot);
+      }
+    }
+
+    function renderCardPool() {
+      const st = STAGES[state.stageIdx];
+      const pool = $('cardPool');
+      pool.innerHTML = '';
+      $('cardCount').textContent = st.cards.length + '枚';
+
+      st.cards.forEach((card, idx) => {
+        const isUsed = state.slots.includes(card.id);
+        const wrap = document.createElement('div');
+        wrap.className = 'puzzle-card-wrap';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'puzzle-card' + (isUsed ? ' used' : '');
+        btn.disabled = isUsed || state.cleared[state.stageIdx];
+        btn.innerHTML = `
+          <span class="card-index">0${idx + 1}</span>
+          <span class="card-plus">${isUsed ? '✓' : '+'}</span>
+          <img class="card-photo" src="${card.img}" alt="${card.name}">
+          <b>${card.name}</b>
+        `;
+        btn.onclick = () => {
+          if (state.slots.length >= st.answer.length) {
+            showToast('スロットがいっぱいです。「やり直す」か×で外してください');
+            return;
+          }
+          state.slots.push(card.id);
+          playSound('normal');
+          renderSlots();
+          renderCardPool();
+        };
+
+        const infoBtn = document.createElement('button');
+        infoBtn.type = 'button';
+        infoBtn.className = 'info-button';
+        infoBtn.textContent = 'ⓘ 材料・用語を見る';
+        infoBtn.onclick = () => openMaterialModal(card);
+
+        wrap.appendChild(btn);
+        wrap.appendChild(infoBtn);
+        pool.appendChild(wrap);
+      });
+    }
+
+    function openMaterialModal(card) {
+      $('matTitle').textContent = card.name;
+      $('matDesc').textContent = card.desc;
+      $('matRole').textContent = card.role;
+      $('materialModal').classList.remove('hidden');
+    }
+
+    function checkAnswer() {
+      const st = STAGES[state.stageIdx];
+      if (!state.chosenStrategies[state.stageIdx]) {
+        const fb = $('strategyFeedback');
+        fb.textContent = '⚠️ 先に「STEP 1：製造方針の選択」から進め方を1つ選んでください！';
+        fb.classList.add('warning');
+        showToast('先に製造方針を選択してください');
+        return;
+      }
+
+      if (state.slots.length < st.answer.length) {
+        $('puzzleFeedback').className = 'feedback error';
+        $('puzzleFeedback').textContent = `カードが足りません。${st.answer.length}枚すべての手順を選んでください。`;
+        return;
+      }
+
+      const isCorrect = st.answer.every((id, idx) => state.slots[idx] === id);
+      if (isCorrect) {
+        state.cleared[state.stageIdx] = true;
+        state.score += 150;
+        if (state.stageIdx === STAGES.length - 1) {
+          playSound('last');
+        } else {
+          playSound('assemble');
+        }
+        renderStage();
+      } else {
+        state.missCount += 1;
+        state.score = Math.max(0, state.score - 20);
+        state.safety = Math.max(10, state.safety - 3);
+        playSound('delete');
+        updateDashboard();
+        $('puzzleFeedback').className = 'feedback error';
+        $('puzzleFeedback').textContent = '順番や選んだ材料が正しくありません。工程の流れを見直して再挑戦しよう！';
+      }
+    }
+
+    function showResult() {
+      playSound('complete');
+      switchScreen('resultScreen');
+
+      const finalBudget = Math.max(0, state.budget);
+      const finalTime = Math.max(0, state.time);
+      const finalQuality = Math.min(100, state.quality);
+      const finalSafety = Math.min(100, state.safety);
+
+      $('resScore').textContent = state.score;
+      $('resMiss').textContent = state.missCount;
+      $('resHint').textContent = state.hintCount;
+
+      $('resBudget').textContent = '¥' + finalBudget;
+      $('resTime').textContent = finalTime + '分';
+      $('resQuality').textContent = finalQuality + '/100';
+      $('resSafety').textContent = finalSafety + '/100';
+
+      // ランク判定
+      if (finalQuality >= 95 && finalSafety >= 95) {
+        $('resRank').textContent = '★ 製造エキスパート！';
+        $('resSummary').textContent = '品質と安全性の極めて高い理想的なリチウムイオン電池が完成しました！';
+      } else if (state.score >= 500) {
+        $('resRank').textContent = '★ 優秀エンジニア！';
+        $('resSummary').textContent = '限られた予算と時間の中で、実用性の高い電池を安定して製造できました！';
+      } else {
+        $('resRank').textContent = '★ 次世代チャレンジャー！';
+        $('resSummary').textContent = '製造工程の基本をマスターしました！方針を変えて別のタイプも試してみよう。';
+      }
+
+      // 4軸判定による16タイプ診断
+      const axisCost = finalBudget >= 300 ? 'E' : 'I';     // 節約(E) vs 投資(I)
+      const axisTime = finalTime >= 15 ? 'S' : 'C';        // 迅速(S) vs 慎重(C)
+      const axisQual = finalQuality >= 95 ? 'Q' : 'F';     // 高品質(Q) vs 柔軟(F)
+      const axisSafe = finalSafety >= 95 ? 'A' : 'B';      // 安全(A) vs 大胆(B)
+
+      const typeKey = `${axisCost}-${axisTime}-${axisQual}-${axisSafe}`;
+      const diag = TALENT_TYPES[typeKey] || TALENT_TYPES['E-S-Q-A'];
+
+      $('diagTypeTitle').textContent = diag.name;
+      $('diagTypeDesc').textContent = diag.desc;
+
+      // 4軸の判定内訳表示
+      const criteriaHtml = `
+        <b>あなたの思考スタイル分析（4軸判定）</b>
+        <div class="diagnosis-criteria-row">
+          <span>コスト感覚（残予算 ¥${finalBudget}）</span>
+          <small>${axisCost === 'E' ? '節約・効率重視' : '積極投資・挑戦重視'}</small>
+          <strong class="${axisCost === 'E' ? 'pass' : 'fail'}">${axisCost === 'E' ? '節約' : '投資'}</strong>
+        </div>
+        <div class="diagnosis-criteria-row">
+          <span>スピード感覚（残り時間 ${finalTime}分）</span>
+          <small>${axisTime === 'S' ? '迅速・テンポ重視' : '慎重・じっくり熟考'}</small>
+          <strong class="${axisTime === 'S' ? 'pass' : 'fail'}">${axisTime === 'S' ? '迅速' : '慎重'}</strong>
+        </div>
+        <div class="diagnosis-criteria-row">
+          <span>完成度へのこだわり（品質 ${finalQuality}/100）</span>
+          <small>${axisQual === 'Q' ? '最高品質を徹底追求' : '全体バランス・柔軟重視'}</small>
+          <strong class="${axisQual === 'Q' ? 'pass' : 'fail'}">${axisQual === 'Q' ? '高品質' : '柔軟'}</strong>
+        </div>
+        <div class="diagnosis-criteria-row">
+          <span>リスク・安全意識（安全 ${finalSafety}/100）</span>
+          <small>${axisSafe === 'A' ? '安全第一・堅実志向' : '大胆・新技術開拓志向'}</small>
+          <strong class="${axisSafe === 'A' ? 'pass' : 'fail'}">${axisSafe === 'A' ? '安全' : '大胆'}</strong>
+        </div>
+      `;
+      $('diagCriteria').innerHTML = criteriaHtml;
+
+      const searchQuery = encodeURIComponent(`リチウムイオン電池 製造 ${diag.name}`);
+      $('googleSearchLink').href = `https://www.google.com/search?q=${searchQuery}`;
+    }
+
+    // イベントリスナー登録
+    $('startGameBtn').onclick = () => {
+      resetGame();
+      playSound('start');
+      switchScreen('gameScreen');
+      renderStage();
+    };
+
+    $('backHomeBtn').onclick = () => switchScreen('homeScreen');
+    $('brandHome').onclick = e => { e.preventDefault(); switchScreen('homeScreen'); };
+
+    $('clearSlotsBtn').onclick = () => {
+      if (state.cleared[state.stageIdx]) return;
+      state.slots = [];
+      playSound('delete');
+      renderSlots();
+      renderCardPool();
+    };
+
+    $('hintBtn').onclick = () => {
+      if (state.hintShown[state.stageIdx] || state.cleared[state.stageIdx]) return;
+      state.hintShown[state.stageIdx] = true;
+      state.hintCount += 1;
+      state.time = Math.max(0, state.time - 10);
+      playSound('normal');
+      renderStage();
+    };
+
+    $('checkAnswerBtn').onclick = checkAnswer;
+
+    $('nextStageBtn').onclick = () => {
+      if (state.stageIdx < STAGES.length - 1) {
+        state.stageIdx += 1;
+        state.slots = [];
+        playSound('normal');
+        renderStage();
+      } else {
+        showResult();
+      }
+    };
+
+    $('retryBtn').onclick = () => {
+      resetGame();
+      playSound('start');
+      switchScreen('gameScreen');
+      renderStage();
+    };
+
+    $('resultHomeBtn').onclick = () => switchScreen('homeScreen');
+
+    $('openHelpBtn').onclick = () => $('helpModal').classList.remove('hidden');
+    $('closeHelpBtn').onclick = () => $('helpModal').classList.add('hidden');
+    $('helpOkBtn').onclick = () => $('helpModal').classList.add('hidden');
+
+    $('closeMatBtn').onclick = () => $('materialModal').classList.add('hidden');
+    $('matOkBtn').onclick = () => $('materialModal').classList.add('hidden');
+  </script>
 </body>
 </html>
